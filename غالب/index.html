@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="كنوز للعسل اليمني - متجر متخصص في بيع أفضل أنواع العسل الطبيعي اليمني والزيوت الطبيعية والمكسرات والمنتجات الخاصة. اختر من تشكيلة واسعة من المنتجات الطبيعية 100% بجودة عالية وأسعار مناسبة.">
+    <meta name="keywords" content="عسل يمني, عسل طبيعي, زيوت طبيعية, مكسرات, منتجات عضوية, عسل السدر, زيت الزيتون, زيت الأركان, حبة البركة">
+    <meta name="author" content="كنوز للعسل اليمني">
+    <meta property="og:title" content="كنوز للعسل اليمني - أفضل المنتجات الطبيعية">
+    <meta property="og:description" content="متجر متخصص في بيع العسل الطبيعي اليمني والزيوت الطبيعية بأفضل الأسعار">
+    <meta property="og:type" content="website">
+    <title>كنوز للعسل اليمني</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "كنوز للعسل اليمني",
+        "description": "متجر متخصص في بيع أفضل أنواع العسل الطبيعي اليمني والزيوت الطبيعية والمكسرات",
+        "url": "https://kunuz-honey.com",
+        "priceRange": "$",
+        "image": "https://cdn.salla.sa/cdn-cgi/image/fit=scale-down,width=400,height=400,onerror=redirect,format=auto/QmlwY/ds8SqvCuB3qz0AzxonrPITh7oEb9Bz37KZ56BMVd.jpg",
+        "telephone": "+967-700-000-000",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "YE",
+            "addressLocality": "صنعاء",
+            "postalCode": "00967"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="https://cdn.salla.sa/cdn-cgi/image/fit=scale-down,width=400,height=400,onerror=redirect,format=auto/QmlwY/ds8SqvCuB3qz0AzxonrPITh7oEb9Bz37KZ56BMVd.jpg" alt="Logo">
+                <span>كنوز للعسل اليمني</span>
+            </div>
+            <div class="navbar-menu">
+                <a href="index.html">الرئيسية</a>
+                <div class="navbar-dropdown">
+                    <a href="products.html">المنتجات</a>
+                    <div class="dropdown-content" id="productsDropdown">
+                        <div class="dropdown-column">
+                            <h4>العسل</h4>
+                            <div id="honeyProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>منتجات خاصة</h4>
+                            <div id="specialProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>الزيوت</h4>
+                            <div id="oilsProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>المكسرات</h4>
+                            <div id="nutsProducts"></div>
+                        </div>
+                    </div>
+                </div>
+                <a href="about.html">عن المتجر</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="navbar-right">
+                <a href="cart.html" class="cart-link">
+                    <span>السلة</span>
+                    <span class="cart-count">0</span>
+                    <span class="cart-price">0 USD</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search & Filter Bar -->
+    <section class="search-filter-bar">
+        <div class="container">
+            <div class="search-filter-grid">
+                <div class="search-group">
+                    <input type="text" id="homeSearch" placeholder="🔍 ابحث عن منتج..." onkeyup="homeSearchProducts()">
+                </div>
+                <div class="filter-quick">
+                    <select id="homeCategory" onchange="homeFilterProducts()">
+                        <option value="all">جميع التصنيفات</option>
+                        <option value="honey">العسل</option>
+                        <option value="special">منتجات خاصة</option>
+                        <option value="nuts">المكسرات</option>
+                        <option value="oils">الزيوت</option>
+                    </select>
+                </div>
+                <div class="filter-quick">
+                    <select id="homePrice" onchange="homeFilterProducts()">
+                        <option value="all">جميع الأسعار</option>
+                        <option value="0-50">أقل من 50 USD</option>
+                        <option value="50-100">50 - 100 USD</option>
+                        <option value="100-200">100 - 200 USD</option>
+                        <option value="200+">أكثر من 200 USD</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Filter Bar with Dropdown -->
+    <section class="categories-filter-bar">
+        <div class="container">
+            <div class="categories-filter-mobile-toggle" onclick="toggleCategoryMenu()">
+                <span>☰ التصنيفات</span>
+            </div>
+            <div class="categories-filter" id="categoriesFilterMenu">
+                <button class="category-btn active" onclick="filterByCategory('all'); closeCategoryMenu();">جميع المنتجات</button>
+                <div class="category-btn-wrapper">
+                    <button class="category-btn" data-category="honey" onclick="filterByCategory('honey'); closeCategoryMenu();">العسل</button>
+                    <div class="category-dropdown" id="honey-dropdown"></div>
+                </div>
+                <div class="category-btn-wrapper">
+                    <button class="category-btn" data-category="special" onclick="filterByCategory('special'); closeCategoryMenu();">منتجات خاصة</button>
+                    <div class="category-dropdown" id="special-dropdown"></div>
+                </div>
+                <div class="category-btn-wrapper">
+                    <button class="category-btn" data-category="oils" onclick="filterByCategory('oils'); closeCategoryMenu();">الزيوت</button>
+                    <div class="category-dropdown" id="oils-dropdown"></div>
+                </div>
+                <div class="category-btn-wrapper">
+                    <button class="category-btn" data-category="nuts" onclick="filterByCategory('nuts'); closeCategoryMenu();">المكسرات</button>
+                    <div class="category-dropdown" id="nuts-dropdown"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+        <div class="slider-container">
+            <div class="slider-item active">
+                <img src="https://cdn.files.salla.network/homepage/1023603513/f549f8e0-e754-4dc2-b903-e9441c14e149.webp" alt="Slider 1">
+                <div class="slider-overlay">
+                    <h1>عسل السدر الملكي</h1>
+                    <p>أفضل أنواع العسل الطبيعي</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <img src="https://cdn.files.salla.network/homepage/1023603513/13dcd664-4b79-44e5-afbd-711013b23e0b.webp" alt="Slider 2">
+            </div>
+            <div class="slider-item">
+                <img src="https://cdn.files.salla.network/homepage/1023603513/bd2ebf25-b46c-41a8-81a5-5f252e7eb9ee.webp" alt="Slider 3">
+            </div>
+            <button class="slider-prev" onclick="changeSlide(-1)">❮</button>
+            <button class="slider-next" onclick="changeSlide(1)">❯</button>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="latest-section">
+        <div class="container">
+            <h2>🎁 العروض الخاصة</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/a3e6dcb6-3ed9-4af4-adb5-34e7f9dcfe73-500x500-V9Ji4BPsZ51z3j3s3SogKNXMrDOJrlCCqrdPys3R.jpg" alt="عـــرض الـــنـــخـــبـــــة">
+                    </div>
+                    <div class="product-info">
+                        <h3>عـــرض الـــنـــخـــبـــــة</h3>
+                        <div class="product-price">
+                            <span class="price">141.22 USD</span>
+                            <span class="original-price">167.87 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('عـــرض الـــنـــخـــبـــــة', 141.22)">أضف للسلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/a38286f2-2b15-4e7e-859a-534134383ab8-500x500-ajSJ6js004oLhbg5Ckc0sRLI6R93GnUhVv1WOqkq.jpg" alt="عــســل الــصــفــــوة">
+                    </div>
+                    <div class="product-info">
+                        <h3>عــســل الــصــفــــوة</h3>
+                        <div class="product-price">
+                            <span class="price">77.27 USD</span>
+                            <span class="original-price">87.93 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('عــســل الــصــفــــوة', 77.27)">أضف للسلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/a99e849d-732c-47a8-a4e5-0ea52c189171-500x500-GjR1LpwoA2qazDE2CugGrGpbEk4LZyMNDHaUkpLn.jpg" alt="الــســعــادة الـــصــيــفـــيـــة">
+                    </div>
+                    <div class="product-info">
+                        <h3>الــســعــادة الـــصــيــفـــيـــة</h3>
+                        <div class="product-price">
+                            <span class="price">154.54 USD</span>
+                            <span class="original-price">175.86 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('الــســعــادة الـــصــيــفـــيـــة', 154.54)">أضف للسلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/3d5b9ae6-42b1-4d36-b6d7-3162377ca2ce-500x500-6DCiNQUSPmiHrQli6lzcPMhemT8PEtIIFMAHT6y3.jpg" alt="لـــذة الــصــيــف">
+                    </div>
+                    <div class="product-info">
+                        <h3>لـــذة الــصــيــف</h3>
+                        <div class="product-price">
+                            <span class="price">157.21 USD</span>
+                            <span class="original-price">197.18 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('لـــذة الــصــيــف', 157.21)">أضف للسلة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-section">
+        <div class="container">
+            <h2>✨ المنتجات المميزة</h2>
+            <div class="products-grid" id="homeProductsGrid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/211b53d7-7758-472f-9b5a-f06efe52d007-500x500-UlsczXe307QLaHEVbZUP8pgrZGXu08mxifVV2sou.jpg" alt="عسل السدر اليمني بالمكسرات">
+                    </div>
+                    <div class="product-info">
+                        <h3>عسل السدر اليمني بالمكسرات عبوة 1 كجم</h3>
+                        <div class="product-price">
+                            <span class="price">93.26 USD</span>
+                            <span class="original-price">111.91 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('عسل السدر اليمني بالمكسرات', 93.26)">أضف للسلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/DoJ0npXRe2gzoeLVQh9GTVN1KJJ4qTPlZzsnyXBF.jpg" alt="عسل السدر العصيمي الملكي">
+                    </div>
+                    <div class="product-info">
+                        <h3>عسل السدر العصيمي الملكي 1 كجم</h3>
+                        <p class="product-desc">أفضل وأجود أنواع عسل السدر</p>
+                        <div class="product-price">
+                            <span class="price">122.57 USD</span>
+                            <span class="original-price">133.23 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('عسل السدر العصيمي الملكي 1 كجم', 122.57)">أضف للسلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/RmuRhnK1mejduDPAacPEfVtBX3oR7HVEnxIjHuaq.jpg" alt="عسل السدر العصيمي الملكي نصف كجم">
+                    </div>
+                    <div class="product-info">
+                        <h3>عسل السدر العصيمي الملكي نصف كجم</h3>
+                        <p class="product-desc">عسل سدر عصيمي 500 جم</p>
+                        <div class="product-price">
+                            <span class="price">63.95 USD</span>
+                            <span class="original-price">66.61 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('عسل السدر العصيمي الملكي نصف كجم', 63.95)">أضف للسلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/6PaI44cDu0vIeCKNdr9xe6jg23oOkZ0HhllsS5gm.jpg" alt="مسحوق العكبر">
+                    </div>
+                    <div class="product-info">
+                        <h3>مسحوق العكبر ( البروبليس )</h3>
+                        <div class="product-price">
+                            <span class="price">7.99 USD</span>
+                            <span class="original-price">10.66 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('مسحوق العكبر', 7.99)">أضف للسلة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="latest-section">
+        <div class="container">
+            <h2>🎁 العروض الخاصة</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/a3e6dcb6-3ed9-4af4-adb5-34e7f9dcfe73-500x500-V9Ji4BPsZ51z3j3s3SogKNXMrDOJrlCCqrdPys3R.jpg" alt="عـــرض الـــنـــخـــبـــــة">
+                    </div>
+                    <div class="product-info">
+                        <h3>عـــرض الـــنـــخـــبـــــة</h3>
+                        <div class="product-price">
+                            <span class="price">141.22 USD</span>
+                            <span class="original-price">167.87 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('عـــرض الـــنـــخـــبـــــة', 141.22)">أضف للسلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/a38286f2-2b15-4e7e-859a-534134383ab8-500x500-ajSJ6js004oLhbg5Ckc0sRLI6R93GnUhVv1WOqkq.jpg" alt="عــســل الــصــفــــوة">
+                    </div>
+                    <div class="product-info">
+                        <h3>عــســل الــصــفــــوة</h3>
+                        <div class="product-price">
+                            <span class="price">77.27 USD</span>
+                            <span class="original-price">87.93 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('عــســل الــصــفــــوة', 77.27)">أضف للسلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/a99e849d-732c-47a8-a4e5-0ea52c189171-500x500-GjR1LpwoA2qazDE2CugGrGpbEk4LZyMNDHaUkpLn.jpg" alt="الــســعــادة الـــصــيــفـــيـــة">
+                    </div>
+                    <div class="product-info">
+                        <h3>الــســعــادة الـــصــيــفـــيـــة</h3>
+                        <div class="product-price">
+                            <span class="price">154.54 USD</span>
+                            <span class="original-price">175.86 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('الــســعــادة الـــصــيــفـــيـــة', 154.54)">أضف للسلة</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.salla.sa/QmlwY/3d5b9ae6-42b1-4d36-b6d7-3162377ca2ce-500x500-6DCiNQUSPmiHrQli6lzcPMhemT8PEtIIFMAHT6y3.jpg" alt="لـــذة الــصــيــف">
+                    </div>
+                    <div class="product-info">
+                        <h3>لـــذة الــصــيــف</h3>
+                        <div class="product-price">
+                            <span class="price">157.21 USD</span>
+                            <span class="original-price">197.18 USD</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('لـــذة الــصــيــف', 157.21)">أضف للسلة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>آراء العملاء</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">ما شاء الله تبارك الرحمن . طعمة السدر واضحة و القوام ممتاز. و الشحنة وصلت بتغليف و تعبئة مميزة.</p>
+                    <p class="testimonial-author">- اسامة العواد</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">عسل اصلي وضمون شكرآ لأمانتكم وثقتكم</p>
+                    <p class="testimonial-author">- علي حيدر</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">العسل اللي وصلني من افضل العسل اللي جرّبته، كن أتعامل مع أماكن ثانية بس صراحة مثل جودة العسل هذا للحين ما ذقته.</p>
+                    <p class="testimonial-author">- جاسم المغلق</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">ماشاء الله جوده عاليه</p>
+                    <p class="testimonial-author">- Nageeb Ahmed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>طرق الدفع</h3>
+                    <p>طرق متنوعة للدفع</p>
+                </div>
+                <div class="info-card">
+                    <h3>الشحن</h3>
+                    <p>الشحن لكل مناطق اليمن  والمملكة والخليج و امريكا و كندا والاردن</p>
+                </div>
+                <div class="info-card">
+                    <h3>خدمة العملاء</h3>
+                    <p>خدمة عملاء مباشره اثناء ساعات العمل عبر الرقم 0535333592</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>عسل السدر العصيمي</h4>
+                    <p>متجر متخصص بالعسل الطبيعي الأصلي</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/sidr_osaime/">Instagram</a>
+                        <a href="https://www.facebook.com/profile.php?id=100057881100317">Facebook</a>
+                        <a href="https://www.tiktok.com/@sidr_osaime">TikTok</a>
+                        <a href="https://youtube.com/channel/UCvQfGUva3ifT4k_syPpl3Rw">YouTube</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط مهمة</h4>
+                    <ul>
+                        <li><a href="about.html">موقعنا في اليمن اب شارع العدين</a></li>
+                        <li><a href="#">سياسة الاسترجاع والاستبدال</a></li>
+                        <li><a href="#">حساب معروف</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p>البريد: honyosaime@gmail.com</p>
+                    <p>الهاتف: 717269673</p>
+                    <p>WhatsApp: 717269673</p>
+                </div>
+                <div class="footer-section">
+                    <h4>معلومات التسجيل</h4>
+                    <p>رقم السجل التجاري: 1010841133</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 كنوز للعسل اليمني - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

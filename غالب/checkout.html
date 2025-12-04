@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الدفع والتحويل - كنوز للعسل اليمني. اختر طريقة الدفع المفضلة لديك وأكمل عملية الشراء بأمان">
+    <meta name="keywords" content="دفع آمن, تحويل، شراء، عسل يمني، كنوز">
+    <title>الدفع - كنوز للعسل اليمني</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .checkout-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .checkout-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .checkout-section h2 {
+            color: #D4AF37;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--dark-color);
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-align: right;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: #D4AF37;
+            background: #f9f9f9;
+        }
+
+        .payment-method input {
+            display: none;
+        }
+
+        .payment-method input:checked + label {
+            color: #D4AF37;
+            font-weight: bold;
+        }
+
+        .payment-method label {
+            cursor: pointer;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .order-summary {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            text-align: right;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            font-weight: bold;
+            font-size: 18px;
+            color: #D4AF37;
+            border-top: 2px solid #D4AF37;
+            margin-top: 10px;
+        }
+
+        .promo-code {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .promo-code input {
+            flex: 1;
+        }
+
+        .promo-code button {
+            padding: 12px 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .promo-code button:hover {
+            background: var(--secondary-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #218838;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            color: #2e7d32;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .card-input {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="https://cdn.salla.sa/cdn-cgi/image/fit=scale-down,width=400,height=400,onerror=redirect,format=auto/QmlwY/ds8SqvCuB3qz0AzxonrPITh7oEb9Bz37KZ56BMVd.jpg" alt="Logo">
+                <span>كنوز للعسل اليمني</span>
+            </div>
+            <div class="navbar-menu">
+                <a href="index.html">الرئيسية</a>
+                <div class="navbar-dropdown">
+                    <a href="products.html">المنتجات</a>
+                    <div class="dropdown-content" id="productsDropdown">
+                        <div class="dropdown-column">
+                            <h4>العسل</h4>
+                            <div id="honeyProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>منتجات خاصة</h4>
+                            <div id="specialProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>الزيوت</h4>
+                            <div id="oilsProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>المكسرات</h4>
+                            <div id="nutsProducts"></div>
+                        </div>
+                    </div>
+                </div>
+                <a href="about.html">عن المتجر</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="navbar-right">
+                <a href="cart.html" class="cart-link">
+                    <span>السلة</span>
+                    <span class="cart-count">0</span>
+                    <span class="cart-price">0 USD</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <h1 style="text-align: right; color: var(--dark-color); margin-bottom: 30px;">إتمام عملية الشراء</h1>
+
+        <div class="checkout-grid">
+            <!-- معلومات الشحن والدفع -->
+            <div>
+                <form id="checkoutForm" onsubmit="handleCheckout(event)">
+                    <!-- معلومات العميل -->
+                    <div class="checkout-section">
+                        <h2>بيانات العميل</h2>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">الاسم الأول *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">الاسم الأخير *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <!-- معلومات العنوان -->
+                    <div class="checkout-section">
+                        <h2>عنوان الشحن</h2>
+
+                        <div class="form-group">
+                            <label for="address">العنوان *</label>
+                            <input type="text" id="address" name="address" placeholder="الشارع والرقم" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">المدينة *</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="postalCode">الرمز البريدي *</label>
+                                <input type="text" id="postalCode" name="postalCode" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country">الدولة *</label>
+                            <select id="country" name="country" required>
+                                <option value="">اختر الدولة</option>
+                                <option value="SA">  السعودية</option>
+                                <option value="AE">الإمارات  </option>
+                                <option value="KW">الكويت</option>
+                                <option value="QA">قطر</option>
+                                <option value="BH">البحرين</option>
+                                <option value="OM">عمان</option>
+                                <option value="YE">اليمن</option>
+                                <option value="JO">الأردن</option>
+                                <option value="EG">مصر</option>
+                                <option value="US">الولايات المتحدة</option>
+                                <option value="CA">كندا</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- طرق الدفع -->
+                    <div class="checkout-section">
+                        <h2>طريقة الدفع</h2>
+
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                <span>💳 بطاقة ائتمان</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="paypal">
+                                <span>🅿️ PayPal</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="apple">
+                                <span>🍎 Apple Pay</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="cod">
+                                <span>📦 الدفع عند الاستقبال</span>
+                            </label>
+                        </div>
+
+                        <!-- بيانات البطاقة -->
+                        <div id="cardDetails">
+                            <div class="form-group">
+                                <label for="cardName">اسم المالك *</label>
+                                <input type="text" id="cardName" name="cardName" placeholder="كما يظهر على البطاقة" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cardNumber">رقم البطاقة *</label>
+                                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+
+                            <div class="card-input">
+                                <div class="form-group">
+                                    <label for="expiryDate">تاريخ الانتهاء *</label>
+                                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                                <input type="checkbox" name="sameAsShipping" checked>
+                                <span>نفس عنوان الشحن</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">✓ إتمام الدفع</button>
+
+                    <div class="security-badge">
+                        🔒 معاملتك آمنة وسرية بنسبة 100%
+                    </div>
+                </form>
+            </div>
+
+            <!-- ملخص الطلب -->
+            <div>
+                <div class="checkout-section">
+                    <h2>ملخص الطلب</h2>
+
+                    <div id="orderSummary" class="order-summary">
+                        <div style="text-align: center; color: #999; padding: 40px 0;">
+                            جاري تحميل المنتجات...
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>رمز الخصم (اختياري)</label>
+                        <div class="promo-code">
+                            <input type="text" id="promoCode" placeholder="أدخل رمز الخصم">
+                            <button type="button" onclick="applyPromoCode()">تطبيق</button>
+                        </div>
+                    </div>
+
+                    <div class="order-summary">
+                        <div class="order-item">
+                            <span id="subtotalValue">0.00</span>
+                            <span>المجموع الفرعي</span>
+                        </div>
+                        <div class="order-item">
+                            <span id="shippingValue">0.00</span>
+                            <span>الشحن</span>
+                        </div>
+                        <div class="order-item">
+                            <span id="discountValue" style="color: green;">- 0.00</span>
+                            <span>الخصم</span>
+                        </div>
+                        <div class="order-item">
+                            <span id="taxValue">0.00</span>
+                            <span>الضريبة (5%)</span>
+                        </div>
+                        <div class="order-total">
+                            <span id="totalValue">0.00 USD</span>
+                            <span>الإجمالي</span>
+                        </div>
+                    </div>
+
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-top: 20px; text-align: right; color: #856404;">
+                        <strong>📌 ملاحظة:</strong> سيتم تأكيد طلبك عبر البريد الإلكتروني
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>عسل السدر العصيمي</h4>
+                    <p>متجر متخصص بالعسل الطبيعي الأصلي</p>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p>البريد: honyosaime@gmail.com</p>
+                    <p>الهاتف: +717269673</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 كنوز للعسل اليمني- جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let discountPercentage = 0;
+
+        function initCheckout() {
+            initCart();
+            displayCheckoutSummary();
+            setupPaymentMethodChange();
+        }
+
+        function displayCheckoutSummary() {
+            if (cart.length === 0) {
+                document.getElementById('orderSummary').innerHTML = `
+                    <div style="text-align: center; color: #999; padding: 40px 0;">
+                        سلتك فارغة. <a href="products.html" style="color: #D4AF37; text-decoration: none;">تسوق الآن</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            cart.forEach(item => {
+                html += `
+                    <div class="order-item">
+                        <span>${(item.price * item.quantity).toFixed(2)} USD</span>
+                        <span>${item.name} × ${item.quantity}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById('orderSummary').innerHTML = html;
+            updateCheckoutTotals();
+        }
+
+        function updateCheckoutTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 100 ? 0 : 15;
+            const discount = (subtotal * discountPercentage) / 100;
+            const tax = (subtotal - discount + shipping) * 0.05;
+            const total = subtotal - discount + shipping + tax;
+
+            document.getElementById('subtotalValue').textContent = subtotal.toFixed(2);
+            document.getElementById('shippingValue').textContent = shipping === 0 ? 'مجاني' : shipping.toFixed(2);
+            document.getElementById('discountValue').textContent = discount > 0 ? `- ${discount.toFixed(2)}` : '- 0.00';
+            document.getElementById('taxValue').textContent = tax.toFixed(2);
+            document.getElementById('totalValue').textContent = total.toFixed(2) + ' USD';
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promoCode').value.toUpperCase();
+            const validCodes = {
+                'SAVE10': 10,
+                'SAVE20': 20,
+                'WELCOME': 15,
+                'SUMMER50': 50
+            };
+
+            if (validCodes[code]) {
+                discountPercentage = validCodes[code];
+                alert(`تم تطبيق الخصم: ${discountPercentage}%`);
+                updateCheckoutTotals();
+                document.getElementById('promoCode').disabled = true;
+            } else {
+                alert('رمز الخصم غير صحيح');
+            }
+        }
+
+        function setupPaymentMethodChange() {
+            const radios = document.querySelectorAll('input[name="paymentMethod"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const cardDetails = document.getElementById('cardDetails');
+                    if (this.value === 'card') {
+                        cardDetails.style.display = 'block';
+                    } else {
+                        cardDetails.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function handleCheckout(event) {
+            event.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            if (cart.length === 0) {
+                alert('السلة فارغة!');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const discount = (subtotal * discountPercentage) / 100;
+            const shipping = subtotal > 100 ? 0 : 15;
+            const tax = (subtotal - discount + shipping) * 0.05;
+            const total = subtotal - discount + shipping + tax;
+
+            alert(`✅ تم تأكيد الطلب!\n\nالعميل: ${firstName} ${lastName}\nالبريد: ${email}\nطريقة الدفع: ${paymentMethod}\nالمبلغ الإجمالي: ${total.toFixed(2)} USD\n\nسيصل إليك تأكيد عبر البريد الإلكتروني`);
+            
+            cart = [];
+            saveCart();
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', initCheckout);
+    </script>
+</body>
+</html>

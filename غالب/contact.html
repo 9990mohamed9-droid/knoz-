@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تواصل معنا - كنوز للعسل اليمني. تواصل معنا للحصول على أفضل المنتجات الطبيعية والعسل اليمني الأصلي">
+    <meta name="keywords" content="تواصل, كنوز, عسل يمني, الدعم العملاء, استفسارات">
+    <title>تواصل معنا - كنوز للعسل اليمني</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="https://cdn.salla.sa/cdn-cgi/image/fit=scale-down,width=400,height=400,onerror=redirect,format=auto/QmlwY/ds8SqvCuB3qz0AzxonrPITh7oEb9Bz37KZ56BMVd.jpg" alt="Logo">
+                <span>كنوز للعسل اليمني</span>
+            </div>
+            <div class="navbar-menu">
+                <a href="index.html">الرئيسية</a>
+                <div class="navbar-dropdown">
+                    <a href="products.html">المنتجات</a>
+                    <div class="dropdown-content" id="productsDropdown">
+                        <div class="dropdown-column">
+                            <h4>العسل</h4>
+                            <div id="honeyProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>منتجات خاصة</h4>
+                            <div id="specialProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>الزيوت</h4>
+                            <div id="oilsProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>المكسرات</h4>
+                            <div id="nutsProducts"></div>
+                        </div>
+                    </div>
+                </div>
+                <a href="about.html">عن المتجر</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="navbar-right">
+                <a href="cart.html" class="cart-link">
+                    <span>السلة</span>
+                    <span class="cart-count">0</span>
+                    <span class="cart-price">0 USD</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Page -->
+    <div class="contact-container">
+        <div class="contact-header">
+            <h1>تواصل معنا</h1>
+            <p>نحن هنا للإجابة على جميع استفساراتك</p>
+        </div>
+
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>معلومات التواصل</h2>
+                
+                <div class="contact-item">
+                    <h3>الهاتف</h3>
+                    <p><a href="tel:0535333592" style="color: #D4AF37; text-decoration: none;">0535333592</a></p>
+                    <p><a href="tel:+966596949192" style="color: #D4AF37; text-decoration: none;">+966596949192</a></p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>البريد الإلكتروني</h3>
+                    <p><a href="mailto:honyosaime@gmail.com" style="color: #D4AF37; text-decoration: none;">honyosaime@gmail.com</a></p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>WhatsApp</h3>
+                    <p><a href="https://wa.me/966534124415" style="color: #D4AF37; text-decoration: none;">+966534124415</a></p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>الموقع</h3>
+                    <p>اب - الجمهوريه اليمنية</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>ساعات العمل</h3>
+                    <p>من الأحد إلى الخميس: 9:00 - 18:00</p>
+                    <p>الجمعة والسبت: مغلق</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>السجل التجاري</h3>
+                    <p>1010841133</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>تابعنا على وسائل التواصل</h3>
+                    <div class="social-links" style="justify-content: flex-start;">
+                        <a href="https://www.instagram.com/sidr_osaime/" target="_blank">Instagram</a>
+                        <a href="https://www.facebook.com/profile.php?id=100057881100317" target="_blank">Facebook</a>
+                        <a href="https://www.tiktok.com/@sidr_osaime" target="_blank">TikTok</a>
+                        <a href="https://youtube.com/channel/UCvQfGUva3ifT4k_syPpl3Rw" target="_blank">YouTube</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2>أرسل لنا رسالة</h2>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">الاسم</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">الموضوع</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">الرسالة</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit">إرسال الرسالة</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>عسل السدر العصيمي</h4>
+                    <p>متجر متخصص بالعسل الطبيعي الأصلي</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/sidr_osaime/">Instagram</a>
+                        <a href="https://www.facebook.com/profile.php?id=100057881100317">Facebook</a>
+                        <a href="https://www.tiktok.com/@sidr_osaime">TikTok</a>
+                        <a href="https://youtube.com/channel/UCvQfGUva3ifT4k_syPpl3Rw">YouTube</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط مهمة</h4>
+                    <ul>
+                        <li><a href="about.html">موقعنا في اليمن اب شارع العدين</a></li>
+                        <li><a href="#">سياسة الاسترجاع والاستبدال</a></li>
+                        <li><a href="#">حساب معروف</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p>البريد: honyosaime@gmail.com</p>
+                    <p>الهاتف: +717269673</p>
+                    <p>WhatsApp: +717269673</p>
+                </div>
+                <div class="footer-section">
+                    <h4>معلومات التسجيل</h4>
+                    <p>رقم السجل التجاري: 1010841133</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 كنوز للعسل اليمني   - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            alert(`شكراً لك ${name}! تم استقبال رسالتك وسيتم التواصل معك قريباً على الرقم ${phone}`);
+            event.target.reset();
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

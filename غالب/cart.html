@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="سلة التسوق - كنوز للعسل اليمني">
+    <meta name="keywords" content="عسل يمني, عسل طبيعي, زيوت طبيعية, مكسرات, منتجات عضوية">
+    <title>السلة - كنوز للعسل اليمني</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="https://cdn.salla.sa/cdn-cgi/image/fit=scale-down,width=400,height=400,onerror=redirect,format=auto/QmlwY/ds8SqvCuB3qz0AzxonrPITh7oEb9Bz37KZ56BMVd.jpg" alt="Logo">
+                <span>كنوز للعسل اليمني</span>
+            </div>
+            <div class="navbar-menu">
+                <a href="index.html">الرئيسية</a>
+                <div class="navbar-dropdown">
+                    <a href="products.html">المنتجات</a>
+                    <div class="dropdown-content" id="productsDropdown">
+                        <div class="dropdown-column">
+                            <h4>العسل</h4>
+                            <div id="honeyProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>منتجات خاصة</h4>
+                            <div id="specialProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>الزيوت</h4>
+                            <div id="oilsProducts"></div>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>المكسرات</h4>
+                            <div id="nutsProducts"></div>
+                        </div>
+                    </div>
+                </div>
+                <a href="about.html">عن المتجر</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="navbar-right">
+                <a href="cart.html" class="cart-link">
+                    <span>السلة</span>
+                    <span class="cart-count">0</span>
+                    <span class="cart-price">0 USD</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Page -->
+    <div class="cart-container">
+        <h1>سلة التسوق</h1>
+        
+        <div class="cart-items"></div>
+        
+        <div class="cart-summary">
+            <h2>ملخص الطلب</h2>
+            <p>السلة فارغة</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>عسل السدر العصيمي</h4>
+                    <p>متجر متخصص بالعسل الطبيعي الأصلي</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/sidr_osaime/">Instagram</a>
+                        <a href="https://www.facebook.com/profile.php?id=100057881100317">Facebook</a>
+                        <a href="https://www.tiktok.com/@sidr_osaime">TikTok</a>
+                        <a href="https://youtube.com/channel/UCvQfGUva3ifT4k_syPpl3Rw">YouTube</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط مهمة</h4>
+                    <ul>
+                        <li><a href="about.html">موقعنا في الرياض</a></li>
+                        <li><a href="#">سياسة الاسترجاع والاستبدال</a></li>
+                        <li><a href="#">حساب معروف</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p>البريد: honyosaime@gmail.com</p>
+                    <p>الهاتف: +717269673</p>
+                    <p>WhatsApp: +717269673</p>
+                </div>
+                <div class="footer-section">
+                    <h4>معلومات التسجيل</h4>
+                    <p>رقم السجل التجاري: 1010841133</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy;2025 كنوز للعسل اليمني  - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
